@@ -44,3 +44,5 @@ group :development do
   gem "erb_lint", require: false, git: "https://github.com/Shopify/erb-lint.git", branch: "main"
   gem "web-console"
 end
+
+gem "pry-byebug"
