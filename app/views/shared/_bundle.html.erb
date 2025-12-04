@@ -1,6 +1,4 @@
 <% if Rails.env.development? || Rails.env.test? %>
-<% if false %>
-
   <script type="module">
     import RefreshRuntime from 'http://localhost:8000/@react-refresh';
     RefreshRuntime.injectIntoGlobalHook(window);
@@ -11,6 +9,5 @@
   <%= javascript_include_tag "http://localhost:8000/@vite/client", type: "module" %>
   <%= javascript_include_tag "http://localhost:8000/#{entrypoint}.js", type: "module" %>
 <% else %>
-  <%= stylesheet_link_tag "#{entrypoint}", media: "all" %>
   <%= javascript_include_tag "#{entrypoint}", type: "module", crossorigin: "anonymous" %>
 <% end %>

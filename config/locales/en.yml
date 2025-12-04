@@ -27,10 +27,17 @@
 #       "yes": yup
 #       enabled: "ON"
 
+#en:
+  #hello: "Hello world"
+
 en:
   hello: "Hello world"
 
-en:
+  successfully_created: "Task was successfully created!"
+
+
   task:
     slug:
       immutable: "is immutable!"
+
+  generic_error: "Something went wrong. Please try again later."

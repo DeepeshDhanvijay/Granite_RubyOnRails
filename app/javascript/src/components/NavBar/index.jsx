@@ -24,12 +24,6 @@ const NavBar = () => {
                 "text-indigo-600": location.pathname === "/dashboard",
               })}
             >
-              <Link
-                to="/dashboard"
-                className={classnames("text-sm font-medium text-gray-800", {
-                  "text-indigo-600": location.pathname === "/dashboard",
-                })}
-              />
               Todos
             </Link>
             <Link
