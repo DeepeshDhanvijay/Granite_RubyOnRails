@@ -5,7 +5,7 @@ import { PageLoader, PageTitle, Container } from "components/commons";
 import Table from "components/Tasks/Table";
 import { isNil, isEmpty, either } from "ramda";
 
-const Dashboard = () => {
+const Dashboard = ({ history }) => {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -15,11 +15,15 @@ const Dashboard = () => {
         data: { tasks },
       } = await tasksApi.fetch();
       setTasks(tasks);
-      setLoading(false);
     } catch (error) {
       logger.error(error);
+    } finally {
       setLoading(false);
     }
+  };
+
+  const showTask = slug => {
+    history.push(`/tasks/${slug}/show`);
   };
 
   useEffect(() => {
@@ -37,29 +41,18 @@ const Dashboard = () => {
   if (either(isNil, isEmpty)(tasks)) {
     return (
       <Container>
-        <div className="glass-card p-12 text-center">
-          <div className="mb-4 text-6xl">🎉</div>
-          <h1 className="mb-2 text-2xl font-bold text-gray-800">All Clear!</h1>
-          <p className="text-gray-600">
-            You have not created or been assigned any tasks
-          </p>
-        </div>
+        <h1 className="my-5 text-center text-xl leading-5">
+          You have not created or been assigned any tasks 🥳
+        </h1>
       </Container>
     );
   }
 
   return (
     <Container>
-      <div className="flex flex-col gap-y-6">
-        <div className="flex items-center justify-between">
-          <PageTitle title="My Tasks" />
-          <div className="glass-card px-4 py-2">
-            <span className="text-sm font-semibold text-gray-600">
-              {tasks.length} {tasks.length === 1 ? "task" : "tasks"}
-            </span>
-          </div>
-        </div>
-        <Table data={tasks} />
+      <div className="flex flex-col gap-y-8">
+        <PageTitle title="Todo list" />
+        <Table data={tasks} showTask={showTask} />
       </div>
     </Container>
   );
