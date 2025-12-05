@@ -24,12 +24,21 @@ const Create = ({ history }) => {
 
   return (
     <Container>
-      <div className="flex flex-col gap-y-8">
-        <PageTitle title="Add new task" />
+      <div className="mx-auto flex max-w-2xl flex-col gap-y-8">
+        <div className="flex items-center gap-4">
+          <button
+            className="rounded-xl p-2 transition-colors hover:bg-gray-100"
+            onClick={() => history.push("/dashboard")}
+          >
+            <i className="ri-arrow-left-line text-xl text-gray-600" />
+          </button>
+          <PageTitle title="Create New Task" />
+        </div>
         <Form
           handleSubmit={handleSubmit}
           loading={loading}
           setTitle={setTitle}
+          title={title}
         />
       </div>
     </Container>

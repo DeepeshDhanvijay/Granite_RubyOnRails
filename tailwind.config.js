@@ -1,26 +1,47 @@
 module.exports = {
   important: true,
   content: ["./app/javascript/**/*.{js,jsx}", "./app/views/**/*.html.erb"],
-  future: {
-    // removeDeprecatedGapUtilities: true,
-    // purgeLayersByDefault: true,
-  },
-  purge: [],
   theme: {
     extend: {
       colors: {
-        "bb-purple": "#5469D4",
-        "bb-env": "#F1F5F9",
-        "bb-border": "#E4E4E7",
-        "bb-gray-700": "#37415",
-        "bb-gray-600": "#4B5563",
-        "bb-red": "#F56565",
-        "bb-green": "#31C48D",
-        "bb-yellow": "#F6B100",
-        "nitro-gray-800": "#1F2937",
+        primary: {
+          50: '#f0f9ff',
+          100: '#e0f2fe',
+          200: '#bae6fd',
+          300: '#7dd3fc',
+          400: '#38bdf8',
+          500: '#0ea5e9',
+          600: '#0284c7',
+          700: '#0369a1',
+          800: '#075985',
+          900: '#0c4a6e',
+        },
+        accent: {
+          50: '#fdf4ff',
+          100: '#fae8ff',
+          200: '#f5d0fe',
+          300: '#f0abfc',
+          400: '#e879f9',
+          500: '#d946ef',
+          600: '#c026d3',
+          700: '#a21caf',
+          800: '#86198f',
+          900: '#701a75',
+        },
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
       },
       boxShadow: {
-        "custom-box-shadow": "10px 10px 5px 200px rgba(0,0,0,1)",
+        'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)',
+        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.15)',
+      },
+      borderRadius: {
+        '2xl': '1rem',
+        '3xl': '1.5rem',
+      },
+      backdropBlur: {
+        xs: '2px',
       },
     },
   },

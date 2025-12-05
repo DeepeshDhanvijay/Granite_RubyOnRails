@@ -37,17 +37,28 @@ const Dashboard = () => {
   if (either(isNil, isEmpty)(tasks)) {
     return (
       <Container>
-        <h1 className="my-5 text-center text-xl leading-5">
-          You have not created or been assigned any tasks 🥳
-        </h1>
+        <div className="glass-card p-12 text-center">
+          <div className="mb-4 text-6xl">🎉</div>
+          <h1 className="mb-2 text-2xl font-bold text-gray-800">All Clear!</h1>
+          <p className="text-gray-600">
+            You have not created or been assigned any tasks
+          </p>
+        </div>
       </Container>
     );
   }
 
   return (
     <Container>
-      <div className="flex flex-col gap-y-8">
-        <PageTitle title="Todo list" />
+      <div className="flex flex-col gap-y-6">
+        <div className="flex items-center justify-between">
+          <PageTitle title="My Tasks" />
+          <div className="glass-card px-4 py-2">
+            <span className="text-sm font-semibold text-gray-600">
+              {tasks.length} {tasks.length === 1 ? "task" : "tasks"}
+            </span>
+          </div>
+        </div>
         <Table data={tasks} />
       </div>
     </Container>

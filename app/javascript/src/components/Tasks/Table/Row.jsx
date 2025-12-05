@@ -4,12 +4,18 @@ import { Tooltip } from "components/commons";
 import PropTypes from "prop-types";
 
 const Row = ({ data }) => (
-  <tbody className="divide-y divide-gray-200 bg-white">
+  <tbody className="divide-y divide-gray-100 bg-white/50">
     {data.map(rowData => (
-      <tr key={rowData.id}>
-        <td className="border-r border-gray-300 px-4 py-2.5 text-sm font-medium capitalize">
+      <tr
+        className="transition-colors duration-150 hover:bg-primary-50/50"
+        key={rowData.id}
+      >
+        <td className="px-6 py-4 text-sm font-medium text-gray-900">
           <Tooltip tooltipContent={rowData.title}>
-            <span>{rowData.title}</span>
+            <div className="flex items-center gap-3">
+              <div className="h-2 w-2 rounded-full bg-primary-500" />
+              <span className="capitalize">{rowData.title}</span>
+            </div>
           </Tooltip>
         </td>
       </tr>
